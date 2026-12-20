@@ -29,6 +29,10 @@ export const games: GameProject[] = [
       "/projects/games/pharmacy-1.png",
       "/projects/games/pharmacy-2.png",
     ],
+    headerGameplayVideo: {
+      embedUrl: "/projects/games/pharmacy/gameplay3.mp4",
+      placeholderTitle: "Pharmacy — Gameplay",
+    },
     highlights: [
       "Custom Potion Statistics Engine balancing potency against organic toxicity",
       "Comprehensive, immersive UI/UX system built specifically for survival tension",
@@ -110,10 +114,11 @@ public PotionStats CalculateBrew(List<IngredientData> ingredients)
         title: "Gameplay Walkthrough & Recorded Demonstration",
         subtitle: "Dedicated video showcase of the survival mechanics and live UI",
         content: [
-          "To see the UI responsiveness, crafting workbench in action, and real-time vital tracking, a recorded gameplay video has been prepared. This demonstration walks through resource harvesting, laboratory diagnosis, and potion administration during an active infection spike.",
+          "To see the UI responsiveness, crafting workbench in action, and real-time vital tracking, a recorded gameplay video will be featured in the hero slot at the top of this page. The clip below shows in-game UI and inventory flow in the meantime.",
         ],
-        isVideoPlaceholder: false,
         image: "/projects/games/pharmacy-2.gif",
+        imageCaption:
+          "Inventory and crafting telemetry — preview until the full walkthrough video is uploaded.",
       },
       {
         title: "Audio Atmosphere & Engine Polish with FMOD",
@@ -162,6 +167,10 @@ public PotionStats CalculateBrew(List<IngredientData> ingredients)
       "/projects/games/beergeon_13-28s.gif",
       "/projects/games/beergeon_28s-end.gif",
     ],
+    headerGameplayVideo: {
+      embedUrl: "/projects/games/beergeon/Gameplay2.mp4",
+      placeholderTitle: "Beergeon — Gameplay",
+    },
     highlights: [
       "Weighted probability loot tables with procedural rarity tiers and prefix/suffix stat affixes",
       "Modular inventory and equipment system driven by decoupled ScriptableObjects",
@@ -245,119 +254,158 @@ public ItemRarity EvaluateRarity(float dungeonFloorModifier, float playerLuck)
     ],
   },
   {
-    id: "multiplayer-defense",
-    slug: "multiplayer-defense",
-    title: "Multiplayer Tower Defense",
-    subtitle: "Networked hybrid strategy & first-person shooter in Unity 6",
-    genre: "Co-op / Multiplayer Shooter & Tower Defense",
+    id: "age-of-chess",
+    slug: "age-of-chess",
+    title: "Age of Chess",
+    subtitle: "2-player PvP tower defense with FPS archery — Unity 6 & NGO",
+    genre: "PvP / Multiplayer Strategy & Shooter",
     role: "Lead Networking & UI Systems Developer",
     platform: "PC (Windows Standalone) · itch.io",
     year: "2025",
-    primaryFocus: "Synchronized Matchmaking & Pre-Match Lobby Architecture (Unity 6 NGO)",
+    primaryFocus:
+      "Pre-Match Lobby & Session Flow (NGO) + Age of Chess UI Toolkit Front-End",
     teamSize: 4,
     description:
-      "A fast-paced multiplayer hybrid combining tower defense wave survival with first-person shooter combat, built in the cutting-edge Unity 6 engine. Players team up to hold high-ground watchtowers against relentless enemy onslaughts in cooperative PvE, or face off against each other in asymmetrical PvP attack-and-defend battles.",
+      "A competitive two-player mash-up built in Unity 6: each player defends their castle rooftop with a bow while chess-themed waves march from the opposing fortress. Earn coins from kills to upgrade your bow mid-match. Victory goes to the castle that survives the wave assault with the most health—if onboarding or sync fails, the match never gets that far, so reliable networking and lobby UX were first-class requirements.",
     myContribution: [
-      "Architected the synchronized Pre-Match Lobby System and Session Manager handling player readiness, loadout locks, and match countdowns.",
+      "Architected the synchronized Pre-Match Lobby System and Session Manager handling player readiness and host-authoritative match launch.",
       "Engineered the full networking stack using Unity Netcode for GameObjects (NGO) and Unity Transport (UTP).",
-      "Integrated Unity Relay & Authentication to provide seamless WAN cross-network matchmaking with 6-character room codes.",
-      "Implemented local UDP broadcast LAN Discovery for automatic, one-click match detection without external master servers.",
-      "Built the ConnectionHUD interface, match browser, and host-authoritative scene transition coordinator.",
+      "Integrated Unity Relay & Authentication for WAN sessions with short join codes plus Direct IP / LAN fallbacks.",
+      "Implemented UDP LAN discovery (`LANDiscoveryManager`) for zero-config server browsing on local networks.",
+      "Built the Age of Chess UI Toolkit shell (`AgeOfChess.uxml` / `AgeOfChessUIBridge`) wired into `ConnectionHUD` and `LobbyUI`, replacing legacy IMGUI when the prefab is present.",
+      "Coordinated host-authoritative wave spawning, castle HP replication, and synchronized scene transitions across clients.",
     ],
     tools: [
       "Unity 6",
       "C#",
       "Netcode for GameObjects",
+      "UI Toolkit",
       "Unity Relay",
       "UDP LAN Discovery",
+      "FMOD",
       "Git",
     ],
-    itchUrl: "https://j3ksa.itch.io/multiplayer-defense",
-    githubUrl: "https://github.com/j3ksa/multiplayer-game",
-    coverImage: "/projects/games/multiplayer-cover.png",
+    itchUrl: "https://j3ksa.itch.io/age-of-chess",
+    githubUrl: "https://github.com/j3ksa/age-of-chess",
+    coverImage: "/projects/games/aoc/bg_tile.png",
     screenshots: [
-      "/projects/games/multi.gif",
-      "/projects/games/multiplayer-cover.png",
-      "/projects/games/multiplayer-1.png",
+      "/projects/games/age-of-chess-panel-4.gif",
+      "/projects/games/age-of-chess-castle-sprites.png",
+      "/projects/games/age-of-chess-backdrop.png",
     ],
+    headerGameplayVideo: {
+      embedUrl: "/projects/games/aoc/Gameplay1.mp4",
+      placeholderTitle: "Age of Chess — Gameplay",
+    },
     highlights: [
       "Synchronized Pre-Match Lobby with real-time ready checks and host-authoritative launch",
-      "Zero-configuration WAN crossplay using Unity Relay and 6-character Join Codes",
-      "Automatic local LAN beacon discovery utilizing lightweight UDP broadcast packets",
-      "Fully compliant with Unity 6 Netcode for GameObjects (NGO 2.x) standards",
+      "Age of Chess UI Toolkit menus bridged to production networking code (Relay, LAN, Direct IP)",
+      "Zero-configuration WAN crossplay using Unity Relay and join codes",
+      "Automatic local LAN beacon discovery on UDP port 47777",
+      "Server-authoritative waves, castle HP, and match milestones on Unity 6 NGO 2.x",
     ],
     devlog: [
       {
-        title: "The Vision: Cooperative Tower Defense Meets FPS Combat",
+        title: "The Vision: Chess Waves, Castle Rooftops, and Bow Combat",
         subtitle:
-          "High-ground defense against massive hordes with synchronized multiplayer teamwork",
+          "Two-player PvP tower defense where aim and economy decide who holds the fortress",
         content: [
-          "Multiplayer Tower Defense was designed to merge the strategic overview of tower defense games with the visceral excitement of a first-person shooter. Positioned atop elevated fortress towers, players must coordinate firing lanes, reload cycles, and resource spending to repel invading swarms.",
-          "Because victory relies heavily on team synergy, having a smooth, reliable multiplayer onboarding and lobby experience was critical to the game's core appeal.",
+          "Each match pairs a blue castle against a red castle. Players man the rooftop of their own keep, drawing a bow to intercept chess-piece waves spawned from the enemy side. Coins from eliminations fund mid-run bow upgrades, so offense and defense stay intertwined across the whole round.",
+          "Because the experience lives or dies on how fast two people can find each other and trust the ready-up flow, polish went into connection paths and UI—not only netcode internals.",
         ],
-        image: "/projects/games/multiplayer-cover.png",
-        imageCaption:
-          "Multiplayer Tower Defense key visual – Defending the watchtower in real-time co-op.",
         keyTakeaways: [
-          "Hybrid gameplay requiring both sharp aim and cooperative tactical planning.",
-          "Built in Unity 6 to leverage the latest performance and networking optimizations.",
+          "Short 2-player sessions with clear win condition: castle HP after waves.",
+          "FPS moment-to-moment combat layered on wave-based TD structure.",
+          "Unity 6 + URP for a stable desktop standalone target.",
         ],
       },
       {
-        title: "My Core Focus: Synchronized Pre-Match Lobby & Session Architecture",
+        title: "My Core Focus #1: Pre-Match Lobby & Session Architecture",
         subtitle:
-          "Robust player roster replication, state synchronization, and ready checks",
+          "Host-authoritative roster replication, ready gates, and synchronized scene loads",
         content: [
-          "My main ownership in this project was architecting and implementing the entire Pre-Match Lobby System (`LobbyUI.cs`) and Session Manager (`SessionManager.cs`). In multiplayer games, the pre-game lobby is the foundation of user trust—if joining, readying up, or launching feels sluggish or desynced, player immersion is broken before gameplay even starts.",
-          "I implemented network-serializable player data structures (`PlayerData.cs`) that replicate player names, connection IDs, assigned tower slots, and selected loadouts across all clients in real time.",
-          "A synchronized 'Ready Check' system ensures that every participant has finalized their setup before the host can initiate the match countdown. Once triggered, the host-authoritative session manager coordinates a simultaneous scene transition across all connected instances without leaving any client behind.",
+          "I owned the Pre-Match Lobby System (`LobbyUI.cs`) and Session Manager (`SessionManager.cs`). The lobby replicates player names, connection IDs, and ready flags; only when every connected client is ready can the host start the countdown that loads the gameplay scene for everyone at once.",
+          "Disconnects during lobby refresh the roster without tearing down the host session—a small detail that saves hours of QA frustration when iterating with classmates on flaky Wi‑Fi.",
         ],
-        codeSnippet: `// Example of synchronized Ready State check in LobbyUI
+        codeSnippet: `// Synchronized ready gate before match start (simplified)
 [Rpc(SendTo.Server)]
 public void SetPlayerReadyRpc(ulong clientId, bool isReady)
 {
     if (!NetworkManager.Singleton.IsServer) return;
-    
+
     SessionManager.Instance.UpdatePlayerReadyStatus(clientId, isReady);
-    
-    // Check if all connected clients are ready to launch
-    if (SessionManager.Instance.AllPlayersReady() && SessionManager.Instance.PlayerCount >= 2)
+
+    if (SessionManager.Instance.AllPlayersReady()
+        && SessionManager.Instance.PlayerCount >= 2)
     {
         StartMatchCountdownClientRpc();
     }
 }`,
         keyTakeaways: [
-          "Host-authoritative state validation preventing client desynchronization or premature match starts.",
-          "Reactive UI updating instantly whenever a player toggles ready state or switches character role.",
-          "Graceful disconnection handling: if a client drops during the lobby, the roster updates seamlessly without crashing the session.",
+          "Server validates ready state—clients cannot force an early start.",
+          "UI reacts instantly when any player toggles ready or drops.",
+          "Scene transition is coordinated centrally to avoid stragglers.",
+        ],
+      },
+      {
+        title: "My Core Focus #2: Age of Chess UI Toolkit Front-End",
+        subtitle:
+          "Figma-driven menus wired into existing ConnectionHUD / LobbyUI logic without rewriting netcode",
+        content: [
+          "The latest visual pass ships as the Age of Chess UI Toolkit package (`Assets/UI/AgeOfChess`): title screen, browser, host/join forms, lobby, gameplay HUD, and match flow chrome. `AgeOfChessUIBridge` loads the `AgeOfChessUI` prefab in any scene with `ConnectionHUD` and forwards button events to the same classes that previously drove IMGUI windows.",
+          "Screens cover Relay vs Direct IP hosting, LAN refresh, join-by-code, player naming, and lobby ready/start—so testers get a cohesive presentation while NGO, Relay, and discovery code stay unchanged underneath.",
+          "Replace the portfolio stills below with fresh Game view captures of the title, server list, and lobby when you have a minute in-editor—the Figma-aligned layout is only fully visible at runtime.",
+        ],
+        aocTitlePreview: true,
+        imageCaption:
+          "Main menu",
+        keyTakeaways: [
+          "UI Toolkit UXML/USS with a runtime bridge pattern—logic stays in battle-tested C# controllers.",
+          "Automatic fallback to IMGUI if the prefab is missing (useful during incremental rollout).",
+          "Editor menu rebuilds the prefab after UXML changes (Tools → Multiplayer → Age of Chess UI).",
         ],
       },
       {
         title: "Cross-Network Unity Relay & Local UDP Discovery",
-        subtitle: "Effortless matchmaking both over the internet and on local Wi-Fi",
+        subtitle: "WAN join codes and LAN server browser on the same connection stack",
         content: [
-          "To make joining matches as frictionless as possible for testers and players, I integrated two complementary connection pipelines:",
-          "1. Unity Relay: For internet (WAN) play, the host creates a room that generates a clean 6-character join code (e.g., 'ABC123'). Clients simply paste this code to connect through Unity's secure relay servers—bypassing the need for complex router port forwarding or public IP exposure.",
-          "2. Local UDP Broadcast Discovery: For players on the same network (LAN / university lab / dorm), I implemented `LANDiscoveryManager.cs`. It broadcasts small UDP packets across the subnet, allowing clients to open the server browser and immediately see all available local matches with one click.",
+          "WAN: hosts create a Relay allocation and share a short join code; clients paste the code—no router port forwarding. LAN: `LANDiscoveryManager` listens on UDP port 47777 so the in-game browser lists beacons from machines on the same subnet (editor + standalone build on one PC works great for demos).",
+          "Direct IP remains available for VPN lab setups. NGO traffic always rides Unity Transport; discovery is a separate lightweight channel so browse failures never break the actual game protocol.",
         ],
-        image: "/projects/games/multiplayer-1.png",
+        image: "/projects/games/age-of-chess-panel-4.gif",
+        imageCaption:
+          "Tower defense skirmish — archery from the castle roof against incoming waves (GIF preview).",
         keyTakeaways: [
-          "Zero-friction cross-network play: Join codes eliminate port forwarding hurdles.",
-          "Automatic LAN discovery delivers instant plug-and-play local multiplayer.",
-          "Built on Unity Transport (UTP) for low-latency UDP packet delivery.",
+          "Dual connection paths tuned for classroom demos and remote playtests.",
+          "Discovery packets stay minimal to avoid polluting NGO bandwidth.",
+          "Join codes surfaced in UI for Relay-hosted sessions discovered on LAN.",
         ],
       },
       {
-        title: "Networking Robustness & Match Coordination",
-        subtitle: "Ensuring stable game states across unpredictable network conditions",
+        title: "Server Authority, Waves, and Match Milestones",
+        subtitle: "Keeping castles, enemies, and outcomes consistent under latency",
         content: [
-          "The session manager maintains strict authority over critical game milestones: round countdowns, wave trigger events, and victory conditions. By keeping game logic authoritative on the server/host and predicting player actions locally, gameplay remains responsive even under fluctuating ping times.",
+          "Gameplay systems live on a dedicated `NetworkObject` (`GameplaySystems`) isolated from the `NetworkManager` object—this avoids NGO spawn conflicts. The host validates shots, wave progression, enemy HP, and castle health; clients focus on input and presentation.",
+          "Match end checks surviving castle HP (and wave completion rules), then routes players back through lobby-ready flow for rematches.",
         ],
-        image: "/projects/games/multi.gif",
+        image: "/projects/games/age-of-chess-castle-sprites.png",
+        imageCaption:
+          "Castle & chess-piece sprite palette — art direction for opposing blue/red fortresses.",
         keyTakeaways: [
-          "Server-authoritative game loops preventing cheating and state divergence.",
-          "Modular architecture separating network transport from gameplay scripting.",
+          "Strict host authority on damage and wave triggers.",
+          "Clear separation between bootstrap/connection objects and match logic.",
+          "Architecture documented in-repo for onboarding new programmers.",
         ],
+      },
+      {
+        title: "Environment & Presentation Layer",
+        subtitle: "Backdrop and sprite art supporting the castle rooftop arenas",
+        content: [
+          "Parallax hills and castle palettes ground the chess-piece waves in a readable fantasy battlefield. These assets ship in the Unity project under `Assets/Environment` and `Assets/Castle`, layered behind URP-lit gameplay on the tower roofs.",
+        ],
+        image: "/projects/games/age-of-chess-backdrop.png",
+        imageCaption:
+          "Environment backdrop layer from the current Unity project.",
       },
     ],
   },

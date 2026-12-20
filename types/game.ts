@@ -1,3 +1,12 @@
+export interface GameplayVideoSlot {
+  /** YouTube embed URL, itch.io iframe src, or direct path to .mp4 / .webm in /public */
+  embedUrl?: string;
+  posterImage?: string;
+  placeholderTitle?: string;
+  placeholderDescription?: string;
+  placeholderNote?: string;
+}
+
 export interface DevlogSection {
   title: string;
   subtitle?: string;
@@ -12,6 +21,8 @@ export interface DevlogSection {
   };
   keyTakeaways?: string[];
   codeSnippet?: string;
+  /** Renders Age of Chess menu preview (from USS + textures) instead of a static image */
+  aocTitlePreview?: boolean;
 }
 
 export interface GameProject {
@@ -34,4 +45,6 @@ export interface GameProject {
   screenshots: string[];
   highlights: string[];
   devlog: DevlogSection[];
+  /** Reserved area under the project title for a hero gameplay video (embed or placeholder). */
+  headerGameplayVideo?: GameplayVideoSlot;
 }

@@ -21,8 +21,9 @@ import {
   Code,
 } from "@chakra-ui/react";
 import { Link } from "components/Link";
+import { AgeOfChessTitlePreview } from "components/projects/AgeOfChessTitlePreview";
 import { games } from "info/games";
-import { GameProject } from "types/game";
+import { GameProject, GameplayVideoSlot } from "types/game";
 import { SiItchdotio, SiGithub } from "react-icons/si";
 import {
   FaArrowLeft,
@@ -39,6 +40,128 @@ interface ProjectPageProps {
   game: GameProject;
   nextGame?: { slug: string; title: string };
   prevGame?: { slug: string; title: string };
+}
+
+function resolveVideoEmbedUrl(embedUrl: string): string {
+  try {
+    const url = new URL(embedUrl, "https://placeholder.local");
+    if (url.hostname.includes("youtube.com") && url.searchParams.get("v")) {
+      return `https://www.youtube.com/embed/${url.searchParams.get("v")}`;
+    }
+    if (url.hostname === "youtu.be" && url.pathname.length > 1) {
+      return `https://www.youtube.com/embed${url.pathname}`;
+    }
+  } catch {
+    // Relative paths and non-URL strings fall through.
+  }
+  return embedUrl;
+}
+
+function isDirectVideoSource(src: string): boolean {
+  return /\.(mp4|webm|ogg)(\?|$)/i.test(src);
+}
+
+function GameplayVideoBlock({ slot }: { slot: GameplayVideoSlot }) {
+  const title = slot.placeholderTitle ?? "Gameplay Video Showcase";
+  const description =
+    slot.placeholderDescription ??
+    "A full gameplay walkthrough will be embedded here soon.";
+
+  if (slot.embedUrl) {
+    const src = resolveVideoEmbedUrl(slot.embedUrl);
+    return (
+      <Box width="100%" mt={2} mb={2}>
+        <Box
+          borderRadius="xl"
+          overflow="hidden"
+          borderWidth="1px"
+          borderColor="gray.800"
+          bg="black"
+          aspectRatio={16 / 9}
+          position="relative"
+        >
+          {isDirectVideoSource(src) ? (
+            <Box
+              as="video"
+              src={src}
+              poster={slot.posterImage}
+              controls
+              playsInline
+              preload="metadata"
+              width="100%"
+              height="100%"
+              style={{ objectFit: "contain", display: "block" }}
+            />
+          ) : (
+            <Box
+              as="iframe"
+              src={src}
+              title={title}
+              width="100%"
+              height="100%"
+              border="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          )}
+        </Box>
+      </Box>
+    );
+  }
+
+  return (
+    <Box width="100%" mt={2} mb={2}>
+      <Box
+        bg="black"
+        borderWidth="2px"
+        borderStyle="dashed"
+        borderColor="green.500"
+        borderRadius="xl"
+        p={{ base: 8, md: 10 }}
+        textAlign="center"
+        display="flex"
+        flexDirection="column"
+        alignItems="center"
+        justifyContent="center"
+        aspectRatio={16 / 9}
+        maxH={{ base: "280px", md: "420px" }}
+        boxShadow="0 0 25px rgba(34, 197, 94, 0.12)"
+      >
+        <Box
+          p={4}
+          bg="green.500"
+          color="black"
+          borderRadius="full"
+          mb={4}
+          boxShadow="0 0 20px rgba(72, 187, 120, 0.5)"
+        >
+          <FaPlayCircle size={32} />
+        </Box>
+        <HStack spacing={2} mb={2}>
+          <FaVideo color="#48BB78" />
+          <Text fontSize={{ base: "md", md: "lg" }} fontWeight="bold" color="white">
+            {title}
+          </Text>
+        </HStack>
+        <Text fontSize="sm" color="gray.300" maxW="640px" mb={slot.placeholderNote ? 4 : 0}>
+          {description}
+        </Text>
+        {slot.placeholderNote && (
+          <Badge
+            bg="gray.800"
+            color="green.300"
+            p={2}
+            borderRadius="md"
+            fontSize="xs"
+            maxW="640px"
+            whiteSpace="normal"
+          >
+            {slot.placeholderNote}
+          </Badge>
+        )}
+      </Box>
+    </Box>
+  );
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -148,6 +271,10 @@ export default function ProjectPage({ game, prevGame, nextGame }: ProjectPagePro
             <Text fontSize={{ base: "lg", md: "2xl" }} color="gray.300">
               {game.subtitle}
             </Text>
+
+            {game.headerGameplayVideo && (
+              <GameplayVideoBlock slot={game.headerGameplayVideo} />
+            )}
 
             {/* Primary Focus Spotlight */}
             <Box
@@ -266,7 +393,7 @@ export default function ProjectPage({ game, prevGame, nextGame }: ProjectPagePro
                       )}
 
                       {/* Content paragraphs */}
-                      <VStack spacing={4} align="stretch" mb={section.image || section.isVideoPlaceholder || section.codeSnippet ? 6 : 0}>
+                      <VStack spacing={4} align="stretch" mb={section.image || section.aocTitlePreview || section.isVideoPlaceholder || section.codeSnippet ? 6 : 0}>
                         {section.content.map((paragraph, pIdx) => (
                           <Text
                             key={pIdx}
@@ -281,7 +408,32 @@ export default function ProjectPage({ game, prevGame, nextGame }: ProjectPagePro
                       </VStack>
 
                       {/* Image Block with Caption */}
-                      {section.image && (
+                      {section.aocTitlePreview && (
+                        <Box my={6}>
+                          <Box
+                            borderRadius="xl"
+                            overflow="hidden"
+                            borderWidth="1px"
+                            borderColor="gray.800"
+                            bg="black"
+                          >
+                            <AgeOfChessTitlePreview />
+                          </Box>
+                          {section.imageCaption && (
+                            <Text
+                              fontSize="xs"
+                              color="gray.400"
+                              mt={2}
+                              textAlign="center"
+                              fontStyle="italic"
+                            >
+                              📷 {section.imageCaption}
+                            </Text>
+                          )}
+                        </Box>
+                      )}
+
+                      {section.image && !section.aocTitlePreview && (
                         <Box my={6}>
                           <Box
                             borderRadius="xl"
@@ -297,6 +449,9 @@ export default function ProjectPage({ game, prevGame, nextGame }: ProjectPagePro
                               width="100%"
                               maxH={isGif ? undefined : "450px"}
                               objectFit={isGif ? "contain" : "cover"}
+                              loading={isGif ? "lazy" : undefined}
+                              display="block"
+                              height={isGif ? "auto" : undefined}
                             />
                           </Box>
                           {section.imageCaption && (

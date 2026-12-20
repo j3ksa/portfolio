@@ -14,6 +14,7 @@ import {
 } from "@chakra-ui/react";
 import { Link } from "components/Link";
 import { games } from "info/games";
+import { AgeOfChessTitlePreview } from "components/projects/AgeOfChessTitlePreview";
 import { SiItchdotio } from "react-icons/si";
 import { FaArrowRight, FaGamepad } from "react-icons/fa";
 
@@ -74,15 +75,19 @@ export const ProjectsSection = ({ projectsRef }: Props) => {
           >
             {/* Thumbnail */}
             <Box position="relative" height="220px" width="100%" overflow="hidden">
-              <Image
-                src={game.coverImage}
-                alt={game.title}
-                objectFit="cover"
-                width="100%"
-                height="100%"
-                transition="transform 0.4s ease"
-                _hover={{ transform: "scale(1.05)" }}
-              />
+              {game.id === "age-of-chess" ? (
+                <AgeOfChessTitlePreview variant="compact" />
+              ) : (
+                <Image
+                  src={game.coverImage}
+                  alt={game.title}
+                  objectFit="cover"
+                  width="100%"
+                  height="100%"
+                  transition="transform 0.4s ease"
+                  _hover={{ transform: "scale(1.05)" }}
+                />
+              )}
               <Badge
                 position="absolute"
                 top={3}
