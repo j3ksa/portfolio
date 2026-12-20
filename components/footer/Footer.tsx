@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import {
   HStack,
   Highlight,

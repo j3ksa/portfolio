@@ -1,5 +1,5 @@
 import { Flex, Spacer, HStack, Highlight, Button } from "@chakra-ui/react";
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import { categories } from "info";
 import { MobileMenu } from "components/mobileMenu/MobileMenu";
 import { scroll } from "utils";

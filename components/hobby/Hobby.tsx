@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination, EffectCoverflow, Autoplay } from "swiper/modules";
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import { apps } from "info/apps";
 
 export const Hobby = () => {

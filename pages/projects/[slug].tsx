@@ -20,7 +20,7 @@ import {
   BreadcrumbLink,
   Code,
 } from "@chakra-ui/react";
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import { games } from "info/games";
 import { GameProject } from "types/game";
 import { SiItchdotio, SiGithub } from "react-icons/si";

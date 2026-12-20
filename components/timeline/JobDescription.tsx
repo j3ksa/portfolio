@@ -11,7 +11,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination, EffectCreative, Autoplay } from "swiper/modules";
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import { Job } from "types";
 
 interface Props {

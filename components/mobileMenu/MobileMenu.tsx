@@ -1,4 +1,4 @@
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import {
   Button,
   useDisclosure,

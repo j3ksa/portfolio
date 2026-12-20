@@ -12,7 +12,7 @@ import {
   Button,
   useBreakpointValue,
 } from "@chakra-ui/react";
-import { Link } from "@chakra-ui/next-js";
+import { Link } from "components/Link";
 import { games } from "info/games";
 import { SiItchdotio } from "react-icons/si";
 import { FaArrowRight, FaGamepad } from "react-icons/fa";
@@ -160,7 +160,7 @@ export const ProjectsSection = ({ projectsRef }: Props) => {
                     size="md"
                     fontWeight="bold"
                   >
-                    Individual Project Page
+                    Project Page
                   </Button>
                 </Link>
 

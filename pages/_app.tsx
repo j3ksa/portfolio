@@ -16,6 +16,26 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           :root {
             --font-rubik: ${rubik.style.fontFamily};
           }
+
+          @media print {
+            html,
+            body {
+              height: auto !important;
+              overflow: visible !important;
+            }
+
+            * {
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+
+            /* Framer Motion Reveal stays opacity:0 until scrolled into view */
+            .print-reveal {
+              opacity: 1 !important;
+              transform: none !important;
+              filter: none !important;
+            }
+          }
         `}
       </style>
       <ChakraProvider theme={theme}>
