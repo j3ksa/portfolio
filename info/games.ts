@@ -160,11 +160,11 @@ public PotionStats CalculateBrew(List<IngredientData> ingredients)
     tools: ["Unity", "C#", "Aseprite", "ScriptableObjects", "Git / GitHub"],
     itchUrl: "https://j3ksa.itch.io/beergeon",
     githubUrl: "https://github.com/j3ksa/beergeon_v2",
-    coverImage: "/projects/games/beergeon-cover.png",
+    coverImage: "/projects/games/beergeon-cover.jpeg",
     screenshots: [
-      "/projects/games/beergeon-cover.png",
-      "/projects/games/beergeon_0-13s.gif",
-      "/projects/games/beergeon_13-28s.gif",
+      "/projects/games/beergeon-cover.jpeg",
+      "/projects/games/beergeon-1.png",
+      "/projects/games/beergeon-2.jpg",
       "/projects/games/beergeon_28s-end.gif",
     ],
     headerGameplayVideo: {
@@ -185,7 +185,7 @@ public PotionStats CalculateBrew(List<IngredientData> ingredients)
           "Beergeon was born out of a deep reverence for old-school dungeon crawlers like Eye of the Beholder and Daggerfall, blended with the addictive pacing of modern roguelites. The visual presentation pairs billboard 2D sprites (always facing the camera) with 3D dungeon architecture, evoking timeless retro charm.",
           "Procedural corridors, dim torchlight, and hidden alcoves ensure that no two dungeon excursions feel identical, demanding that players manage their supplies, ammunition, and gear carefully.",
         ],
-        image: "/projects/games/beergeon_0-13s.gif",
+        image: "/projects/games/beergeon-1.png",
         imageCaption:
           "Beergeon visual concept – 2D billboard sprites navigating dark 3D dungeon corridors.",
         keyTakeaways: [
@@ -227,7 +227,7 @@ public ItemRarity EvaluateRarity(float dungeonFloorModifier, float playerLuck)
           "Equipment slots (Main Hand, Off Hand, Armor, Relic) immediately subscribe to character stat events. Equipping a legendary blade instantly recalculates the player's attack power, critical strike chance, and swing speed, with UI stat cards updating reactively in real time.",
           "The inventory supports intuitive grid organization, item stacking for consumables, quick-slot binding, and full tooltip previews displaying comparative stat differentials (green for upgrade, red for downgrade).",
         ],
-        image: "/projects/games/beergeon_13-28s.gif",
+        image: "/projects/games/beergeon-2.jpg",
         imageCaption:
           "Inventory & equipment interface – Slot-based gear system with dynamic stat bonuses.",
         keyTakeaways: [
